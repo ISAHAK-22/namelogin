@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram Bot Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #090b11;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    main {
+      background: #0e385a;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 340px;
+      color: white;
+    }
+    .title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+    .field {
+      margin-bottom: 15px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+      color: #090b11;
+    }
+    .btn-submit {
+      background-color: #007bff;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .btn-submit:hover {
+      background-color: #0056b3;
+    }
+
+  </style>
+</head>
+<body>
+
+  <main>
+    <div class="title">Bot Telegram</div>
+    <form id="form_telegram">
+      <div class="field">
+        <label for="username">ឈ្មោះ:</label>
+        <input type="text" id="username" autocomplete="off" required />
+      </div>
+
+      <div class="field">
+        <label for="email">អ៊ីមែល:</label>
+        <input type="email" id="email" autocomplete="off" required />
+      </div>
+
+      <div class="field">
+        <label for="phone">លេខទូរស័ព្ទ:</label>
+        <input type="tel" id="phone" autocomplete="off" required />
+      </div>
+
+
+      <!-- Select 2: Course Type -->
+      <div class="field">
+        <label for="courseType">ប្រភេទវគ្គសិក្សា:</label>
+        <select id="courseType" required>
+          <option value="">-- ជ្រើសរើសប្រភេទវគ្គ --</option>
+          <option value="វគ្គអង់គ្លេស">វគ្គអង់គ្លេស</option>
+          <option value="វគ្គកុំព្យូទ័រ">វគ្គកុំព្យូទ័រ</option>
+          <option value="វគ្គគណិតវិទ្យា">វគ្គចិន</option>
+        </select>
+      </div>
+
+      <!-- Select 3: Study Shift -->
+      <div class="field">
+        <label for="studyShift">ម៉ោងសិក្សា:</label>
+        <select id="studyShift" required>
+          <option value="">-- ជ្រើសរើសម៉ោងសិក្សា --</option>
+          <option value="ពេលព្រឹក">ពេលព្រឹក</option>
+          <option value="ពេលថ្ងៃ">ពេលថ្ងៃ</option>
+          <option value="ពេលល្ងាច">ពេលល្ងាច</option>
+        </select>
+      </div>
+
+
+      <div class="btn-submit" id="sendBtn">បញ្ជូន</div>
+    </form>
+
+
+
+  </main>
+
+  <script>
+    const BOT_TOKEN = "8271100854:AAHLT3s1rxfY_vo_W3WhTBiXwlUQdKTDyIs";
+    const CHAT_ID = "-5021396100";
+
+    const sendBtn = document.getElementById("sendBtn");
+    const form = document.getElementById("form_telegram");
+    const alerttext = document.getElementById("alert");
+
+    sendBtn.addEventListener("click", async () => {
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        // const classLevel = document.getElementById("classLevel").value.trim();
+        const courseType = document.getElementById("courseType").value.trim();
+        const studyShift = document.getElementById("studyShift").value.trim();
+        // const message = document.getElementById("message").value.trim();
+
+      if (!username || !email || !phone || !courseType || !studyShift ) {
+        alert("សូមបំពេញព័ត៌មានអោយពេញលេញ!");
+        return;
+      }
+
+      const text = `
+📩 *ព័ត៌មានចុះឈ្មោះថ្មី*:
+👤 ឈ្មោះ: == ${username}
+📧 អ៊ីមែល: == ${email}
+📞 លេខទូរស័ព្ទ: == ${phone}
+📚 ប្រភេទវគ្គ: == ${courseType}
+🕒 ម៉ោងសិក្សា: == ${studyShift}
+
+      `;
+
+      const proxyUrl = "https://api.allorigins.win/raw?url=";
+      const telegramUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(text)}&parse_mode=Markdown`;
+
+      try {
+        const res = await fetch(proxyUrl + encodeURIComponent(telegramUrl));
+        if (res.ok) {
+          // alert("✅ លោកអ្នកបានចុះឈ្មោះជោគជ័យ!");
+          alerttext
+          form.reset();
+        } else {
+          alert("❌ បញ្ហាក្នុងការបញ្ជូនសារ។");
+        }
+      } catch (error) {
+        alert("⚠️ កំហុសក្នុងការបញ្ជូនសារ: " + error.message);
+      }
+    });
+  </script>
+</body>
+</html>
